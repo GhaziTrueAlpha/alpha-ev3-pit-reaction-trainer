@@ -1,5 +1,6 @@
 """Pure reaction-session state machine for the EV3 pit trainer."""
 from dataclasses import dataclass
+import random
 
 TARGETS = ("left", "right", "enter")
 
@@ -14,7 +15,7 @@ class RoundResult:
 class ReactionSession:
     def __init__(self, delay_ms=(1500, 3500), rng=None):
         self.delay_ms = delay_ms
-        self.rng = rng or __import__("random").Random()
+        self.rng = rng or random.Random()
         self.state = "idle"
         self.player = ""
         self.target = ""
@@ -38,6 +39,17 @@ class ReactionSession:
             self.go_ms = now_ms
             return True
         return False
+
+    def press(self, now_ms, button):
+        if self.state == "armed":
+            self.state = "done"
+            return RoundResult(self.player, 0, False, "false_start", self.target)
+        if self.state == "go":
+            self.state = "done"
+            if button != self.target:
+                return RoundResult(self.player, 0, False, "wrong_button", self.target)
+            return RoundResult(self.player, max(0, int(round(now_ms - self.go_ms))), True, "ok", self.target)
+        return None
 
     def reset(self):
         self.state = "idle"
