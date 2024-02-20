@@ -1,6 +1,7 @@
 """CSV leaderboard storage for pit reaction rounds."""
 import csv
 import os
+import statistics
 import time
 
 FIELDS = ["timestamp", "player", "reaction_ms", "valid", "reason", "target"]
@@ -32,3 +33,11 @@ def load_results(path):
             except (KeyError, TypeError, ValueError):
                 continue
     return rows
+
+def summarize(rows, player=None):
+    scoped = [r for r in rows if player is None or r["player"] == player]
+    valid = sorted(r["reaction_ms"] for r in scoped if r["valid"] and r["reaction_ms"] >= 0)
+    return {"attempts": len(scoped), "valid": len(valid), "fouls": len(scoped) - len(valid),
+            "best_ms": valid[0] if valid else None,
+            "median_ms": round(statistics.median(valid), 1) if valid else None,
+            "avg_ms": round(sum(valid) / float(len(valid)), 1) if valid else None}
