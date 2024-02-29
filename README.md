@@ -4,14 +4,15 @@
 
 **Stack:** Robotics - LEGO EV3
 
-**Status:** v0.5.0 development checkpoint (2021-11-17)
+**Status:** v0.7.0 development checkpoint (2024-02-29)
 
 ## Recent checkpoints
-- v0.1.0 (2020-01-24): Scaffold EV3 reaction trainer package metadata
 - v0.2.0 (2020-04-02): Add session arming and cue scheduling state machine
 - v0.3.0 (2020-10-17): Add press outcomes for false starts wrong buttons and reaction time
 - v0.4.0 (2021-11-14): Add CSV result ledger with corrupt-row tolerance
 - v0.5.0 (2021-11-17): summarize Add per-player best median and foul summaries implementation notes in DEVLOG
+- v0.6.0 (2024-02-20): Add per-player best median and foul summaries
+- v0.7.0 (2024-02-29): prepare Add hardware runner with player picker and LED cue loop implementation notes in DEVLOG
 
 ## Next milestone
-- v0.6.0: Add per-player best median and foul summaries
+- v0.8.0: Add hardware runner with player picker and LED cue loop
