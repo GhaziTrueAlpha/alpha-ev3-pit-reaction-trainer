@@ -9,3 +9,6 @@
 ## v0.10.0 — 2025-02-10
 - review Add reaction session timing and foul unit tests implementation notes in DEVLOG
 
+## v0.12.0 — 2026-05-15
+- clarify Add CSV leaderboard summary and filtering tests implementation notes in DEVLOG
+
