@@ -12,3 +12,6 @@
 ## v0.12.0 — 2026-05-15
 - clarify Add CSV leaderboard summary and filtering tests implementation notes in DEVLOG
 
+## v0.13.0 — 2026-06-04
+- polish main.py design notes ahead of v0.14.0
+
