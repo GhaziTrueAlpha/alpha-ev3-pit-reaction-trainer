@@ -15,3 +15,6 @@
 ## v0.13.0 — 2026-06-04
 - polish main.py design notes ahead of v0.14.0
 
+## v0.15.0 — 2026-09-19
+- record Harden session input validation and storage recovery implementation notes in DEVLOG
+

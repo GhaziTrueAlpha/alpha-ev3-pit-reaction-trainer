@@ -4,15 +4,15 @@
 
 **Stack:** Robotics - LEGO EV3
 
-**Status:** v0.13.0 development checkpoint (2026-06-04)
+**Status:** v0.15.0 development checkpoint (2026-09-19)
 
 ## Recent checkpoints
-- v0.8.0 (2024-09-05): Add hardware runner with player picker and LED cue loop
-- v0.9.0 (2025-02-01): Add scripted pit round simulator and summary demo
 - v0.10.0 (2025-02-10): review Add reaction session timing and foul unit tests implementation notes in DEVLOG
 - v0.11.0 (2026-05-09): Add reaction session timing and foul unit tests
 - v0.12.0 (2026-05-15): clarify Add CSV leaderboard summary and filtering tests implementation notes in DEVLOG
 - v0.13.0 (2026-06-04): polish main.py design notes ahead of v0.14.0
+- v0.14.0 (2026-09-15): Add CSV leaderboard summary and filtering tests
+- v0.15.0 (2026-09-19): record Harden session input validation and storage recovery implementation notes in DEVLOG
 
 ## Next milestone
-- v0.14.0: Add CSV leaderboard summary and filtering tests
+- v0.16.0: Harden session input validation and storage recovery
