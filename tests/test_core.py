@@ -51,3 +51,17 @@ class ReactionSessionTests(unittest.TestCase):
         session.reset()
         self.assertFalse(session.update(999999))
         self.assertEqual(session.arm("P2", 2000, target="right"), 1000)
+
+    def test_rejects_invalid_configuration_and_inputs(self):
+        for bad in ((50, 1000), (2000, 1000), (1000,), ("a", 2000)):
+            with self.assertRaises(ValueError):
+                ReactionSession(delay_ms=bad)
+        session = ReactionSession(rng=FixedRng(1000))
+        with self.assertRaises(ValueError):
+            session.arm("", 0)
+        with self.assertRaises(ValueError):
+            session.arm("P1", 0, target="up")
+        with self.assertRaises(ValueError):
+            session.arm("P1", float("nan"))
+        with self.assertRaises(ValueError):
+            session.update(float("inf"))
