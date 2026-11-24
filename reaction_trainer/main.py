@@ -24,6 +24,11 @@ def show(lcd, lines):
         lcd.text_pixels(str(line)[:22], x=0, y=2 + index * 22)
     lcd.update()
 
+def wait_release(button, timeout=1.5):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline and button.buttons_pressed:
+        time.sleep(0.02)
+
 def pick_player(button, leds, lcd):
     index = 0
     while True:
@@ -33,13 +38,15 @@ def pick_player(button, leds, lcd):
         pressed = set(button.buttons_pressed)
         if "up" in pressed:
             index = (index + 1) % len(PLAYERS)
-            time.sleep(0.25)
+            wait_release(button, 0.5)
         elif "down" in pressed:
             index = (index - 1) % len(PLAYERS)
-            time.sleep(0.25)
+            wait_release(button, 0.5)
         elif "enter" in pressed:
+            wait_release(button)
             return PLAYERS[index]
         elif "back" in pressed:
+            wait_release(button)
             return None
         time.sleep(0.03)
 
@@ -77,6 +84,7 @@ def run_round(session, player, button, leds, lcd, sound):
     show(lcd, ["PIT REACTION", player + " " + headline, "best: " + str(stats["best_ms"]) + " ms",
                "median: " + str(stats["median_ms"]) + " ms",
                "valid " + str(stats["valid"]) + " fouls " + str(stats["fouls"])])
+    wait_release(button, 1.2)
     time.sleep(1.4)
     return result
 
@@ -88,14 +96,19 @@ def main():
     session = ReactionSession(rng=random.Random())
     leds.all_off()
     while True:
-        player = pick_player(button, leds, lcd)
-        if player is None:
+        try:
+            player = pick_player(button, leds, lcd)
+            if player is None:
+                leds.all_off()
+                show(lcd, ["PIT REACTION", "Display idle"])
+                time.sleep(0.4)
+                continue
+            run_round(session, player, button, leds, lcd, sound)
+            session.reset()
+        except OSError as exc:
             leds.all_off()
-            show(lcd, ["PIT REACTION", "Display idle"])
-            time.sleep(0.4)
-            continue
-        run_round(session, player, button, leds, lcd, sound)
-        session.reset()
+            show(lcd, ["PIT REACTION", "HARDWARE ERROR", str(exc)[:22]])
+            time.sleep(1.0)
 
 if __name__ == "__main__":
     main()
