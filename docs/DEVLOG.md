@@ -18,3 +18,6 @@
 ## v0.15.0 — 2026-09-19
 - record Harden session input validation and storage recovery implementation notes in DEVLOG
 
+## v0.18.0 — 2026-11-26
+- review Add simulated leaderboard integration tests and bump version implementation notes in DEVLOG
+
