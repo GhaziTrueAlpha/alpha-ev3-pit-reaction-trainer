@@ -1,18 +1,40 @@
 # EV3 Pit-Display Reaction Trainer
 
-> FLL and WRO pits lack a fair, repeatable reaction trainer that also records fouls. This ev3dev2 app turns the EV3 brick into a randomized start-light rig, catches false starts and wrong-button fouls, times reactions to the millisecond, and keeps a CSV leaderboard on the brick.
+FLL and WRO pits lack a fair, repeatable reaction trainer that also records fouls. This ev3dev2 app turns the EV3 brick into a randomized start-light rig, catches false starts and wrong-button fouls, times reactions to the millisecond, and keeps a CSV leaderboard on the brick.
 
-**Stack:** Robotics - LEGO EV3
+**Stack:** Robotics - LEGO EV3  
+**Edition:** Public  
+**Maintainer:** Alpha Insiders
 
-**Status:** v0.19.0 development checkpoint (2026-12-09)
+## Features
+- Randomized arm delay with false-start detection and random left, right, or enter cues
+- Millisecond reaction timing with wrong-button fouls and LED cue feedback
+- Per-player CSV leaderboard with best, median, average, and foul counts
+- Scripted round simulator and pure state-machine unit tests for offline verification
 
-## Recent checkpoints
-- v0.14.0 (2026-09-15): Add CSV leaderboard summary and filtering tests
-- v0.15.0 (2026-09-19): record Harden session input validation and storage recovery implementation notes in DEVLOG
-- v0.16.0 (2026-10-05): Harden session input validation and storage recovery
-- v0.17.0 (2026-11-24): Harden hardware runner button release and score display
-- v0.18.0 (2026-11-26): review Add simulated leaderboard integration tests and bump version implementation notes in DEVLOG
-- v0.19.0 (2026-12-09): expand Add simulated leaderboard integration tests and bump version implementation notes in DEVLOG
+## Quick start
+```bash
+Deploy to ev3dev with ev3dev2 installed, then run python3 reaction_trainer/main.py on the brick. Choose P1-P4 with Up/Down, press Enter to arm, and hit the lit button when the cue turns green. Offline: python3 sim/pit_sim.py and python3 -m unittest discover -s tests.
+```
 
-## Next milestone
-- v1.0.0: Add simulated leaderboard integration tests and bump version
+## Project layout
+- `CHANGELOG.md`
+- `LICENSE`
+- `README.md`
+- `VERSION`
+- `docs/DEVLOG.md`
+- `reaction_trainer/__init__.py`
+- `reaction_trainer/core.py`
+- `reaction_trainer/main.py`
+- `reaction_trainer/storage.py`
+- `sim/__init__.py`
+- `sim/pit_sim.py`
+- `tests/test_core.py`
+- `tests/test_integration.py`
+- `tests/test_storage.py`
+
+## Versioning
+This repository follows a versioned commit timeline: each commit in the history records a concrete milestone, starting from 0.1.0 up to v1.0.0. See `CHANGELOG.md` for the full release timeline.
+
+## License
+MIT © 2026 Alpha Insiders
